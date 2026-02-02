@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A beautiful chess-themed tic-tac-toe game with AI opponents of varying difficulty">
+    <meta name="theme-color" content="#f0d071">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Chess TTT">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' fill='%231e1e1e'/><rect x='0' y='0' width='96' height='96' fill='%238b7355'/><rect x='96' y='96' width='96' height='96' fill='%238b7355'/><rect x='96' y='0' width='96' height='96' fill='%23e8e0d5'/><rect x='0' y='96' width='96' height='96' fill='%23e8e0d5'/><text x='48' y='120' font-size='80' fill='%23f0d071' text-anchor='middle' font-weight='bold'>♔</text><text x='144' y='60' font-size='80' fill='%232d2d2d' text-anchor='middle' font-weight='bold'>♚</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' fill='%231e1e1e' rx='45'/><rect x='0' y='0' width='96' height='96' fill='%238b7355'/><rect x='96' y='96' width='96' height='96' fill='%238b7355'/><rect x='96' y='0' width='96' height='96' fill='%23e8e0d5'/><rect x='0' y='96' width='96' height='96' fill='%23e8e0d5'/><text x='48' y='120' font-size='80' fill='%23f0d071' text-anchor='middle' font-weight='bold'>♔</text><text x='144' y='60' font-size='80' fill='%232d2d2d' text-anchor='middle' font-weight='bold'>♚</text></svg>">
+    <title>Chess Tic-Tac-Toe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>♚ Chess Tic-Tac-Toe ♔</h1>
+        
+        <!-- Mode Selection Screen -->
+        <div id="mode-screen" class="mode-screen">
+            <h2>Choose Game Mode</h2>
+            <button class="mode-btn" onclick="startGame('pvp')">Player vs Player</button>
+            <button class="mode-btn easy" onclick="startGame('ai-easy')">vs AI (Easy)</button>
+            <button class="mode-btn medium" onclick="startGame('ai-medium')">vs AI (Medium)</button>
+            <button class="mode-btn hard" onclick="startGame('ai-hard')">vs AI (Hard)</button>
+            <button class="stats-btn" onclick="toggleStats()">📊 View Stats</button>
+        </div>
+
+        <!-- Stats Modal -->
+        <div id="stats-modal" class="stats-modal" onclick="closeStatsOnBackdrop(event)">
+            <div class="stats-content" onclick="event.stopPropagation()">
+                <h2>Game Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Player vs Player</h3>
+                        <p class="stat-value" id="stat-pvp-wins">0</p>
+                        <p class="stat-label">Wins</p>
+                        <p class="stat-secondary">Draws: <span id="stat-pvp-draws">0</span></p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Easy AI</h3>
+                        <p class="stat-value" id="stat-easy-wins">0</p>
+                        <p class="stat-label">Wins</p>
+                        <p class="stat-secondary">Losses: <span id="stat-easy-losses">0</span></p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Medium AI</h3>
+                        <p class="stat-value" id="stat-medium-wins">0</p>
+                        <p class="stat-label">Wins</p>
+                        <p class="stat-secondary">Losses: <span id="stat-medium-losses">0</span></p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Hard AI</h3>
+                        <p class="stat-value" id="stat-hard-wins">0</p>
+                        <p class="stat-label">Wins</p>
+                        <p class="stat-secondary">Losses: <span id="stat-hard-losses">0</span></p>
+                    </div>
+                </div>
+                <button class="reset-stats-btn" onclick="resetStats()">Clear Stats</button>
+                <button class="close-stats-btn" onclick="toggleStats()">Close</button>
+            </div>
+        </div>
+
+        <!-- Player Names Modal for PvP -->
+        <div id="player-names-modal" class="player-names-modal" style="display: none;">
+            <div class="player-names-content">
+                <h2>Enter Player Names</h2>
+                <div class="name-inputs">
+                    <div class="input-group">
+                        <label for="player1-name">Player 1 (♔ White):</label>
+                        <input type="text" id="player1-name" placeholder="Enter name" maxlength="20">
+                    </div>
+                    <div class="input-group">
+                        <label for="player2-name">Player 2 (♚ Black):</label>
+                        <input type="text" id="player2-name" placeholder="Enter name" maxlength="20">
+                    </div>
+                </div>
+                <div class="name-buttons">
+                    <button class="start-btn" onclick="startPvPGame()">Start Game</button>
+                    <button class="cancel-btn" onclick="cancelPvP()">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="game-screen" style="display: none;">
+            <div class="game-controls">
+                <button class="sound-btn" id="sound-btn" onclick="toggleSound()" title="Toggle Sound">🔊</button>
+            </div>
+            <div class="info">
+                <p>Current Player: <span id="current-player">White</span></p>
+                <p id="status" class="status">White's Turn</p>
+            </div>
+            <div class="board" id="board">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+            <button class="reset-btn" onclick="backToMenu()">Back to Menu</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        // Register service worker for offline support
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration failed:', err));
+        }
+
+        // PWA Install prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "name": "Chess Tic-Tac-Toe",
+  "short_name": "Chess TTT",
+  "description": "A beautiful chess-themed tic-tac-toe game with AI opponents",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#1e1e1e",
+  "theme_color": "#f0d071",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' fill='%231e1e1e'/><rect x='0' y='0' width='96' height='96' fill='%238b7355'/><rect x='96' y='96' width='96' height='96' fill='%238b7355'/><rect x='96' y='0' width='96' height='96' fill='%23e8e0d5'/><rect x='0' y='96' width='96' height='96' fill='%23e8e0d5'/><text x='48' y='120' font-size='80' fill='%23f0d071' text-anchor='middle' font-weight='bold'>♔</text><text x='144' y='60' font-size='80' fill='%232d2d2d' text-anchor='middle' font-weight='bold'>♚</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' fill='%231e1e1e'/><rect x='0' y='0' width='256' height='256' fill='%238b7355'/><rect x='256' y='256' width='256' height='256' fill='%238b7355'/><rect x='256' y='0' width='256' height='256' fill='%23e8e0d5'/><rect x='0' y='256' width='256' height='256' fill='%23e8e0d5'/><text x='128' y='320' font-size='200' fill='%23f0d071' text-anchor='middle' font-weight='bold'>♔</text><text x='384' y='160' font-size='200' fill='%232d2d2d' text-anchor='middle' font-weight='bold'>♚</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 720'><rect width='540' height='720' fill='%231e1e1e'/><rect x='20' y='100' width='500' height='600' fill='%23333'/><text x='270' y='60' font-size='40' fill='%23f0d071' text-anchor='middle' font-weight='bold'>♚ Chess Tic-Tac-Toe ♔</text><g><rect x='40' y='120' width='80' height='80' fill='%23e8e0d5' stroke='%23333' stroke-width='2'/><rect x='130' y='120' width='80' height='80' fill='%238b7355' stroke='%23333' stroke-width='2'/><rect x='220' y='120' width='80' height='80' fill='%23e8e0d5' stroke='%23333' stroke-width='2'/><rect x='40' y='210' width='80' height='80' fill='%238b7355' stroke='%23333' stroke-width='2'/><rect x='130' y='210' width='80' height='80' fill='%23e8e0d5' stroke='%23333' stroke-width='2'/><rect x='220' y='210' width='80' height='80' fill='%238b7355' stroke='%23333' stroke-width='2'/><rect x='40' y='300' width='80' height='80' fill='%23e8e0d5' stroke='%23333' stroke-width='2'/><rect x='130' y='300' width='80' height='80' fill='%238b7355' stroke='%23333' stroke-width='2'/><rect x='220' y='300' width='80' height='80' fill='%23e8e0d5' stroke='%23333' stroke-width='2'/><text x='80' y='165' font-size='40' fill='%23f0d071' text-anchor='middle' font-weight='bold'>♔</text><text x='170' y='165' font-size='40' fill='%232d2d2d' text-anchor='middle' font-weight='bold'>♚</text></g></svg>",
+      "sizes": "540x720",
+      "type": "image/svg+xml",
+      "form_factor": "narrow"
+    }
+  ],
+  "categories": ["games"],
+  "shortcuts": [
+    {
+      "name": "Player vs Player",
+      "short_name": "PvP",
+      "description": "Start a new Player vs Player game",
+      "url": "/?mode=pvp",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><rect width='96' height='96' fill='%23f0d071' rx='20'/><text x='48' y='60' font-size='40' fill='%231e1e1e' text-anchor='middle'>vs</text></svg>",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "vs AI (Hard)",
+      "short_name": "AI Hard",
+      "description": "Start a game against Hard AI",
+      "url": "/?mode=ai-hard",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><rect width='96' height='96' fill='%23ff6b6b' rx='20'/><text x='48' y='60' font-size='40' fill='%23fff' text-anchor='middle'>AI</text></svg>",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}
